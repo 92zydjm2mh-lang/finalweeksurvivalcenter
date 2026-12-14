@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今天也不想活在期末週</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="hero">
+            <p class="top-label">FINAL WEEK SURVIVAL CENTER</p>
+
+            <h1>
+                今天也不想活在<br>
+                期末週。
+            </h1>
+
+            <p class="subtitle">
+                歡迎來到期末週生存中心。<br>
+                今天辛苦了，休息一下吧。
+            </p>
+        </header>
+
+        <section class="status">
+            <p>今日精神值</p>
+
+            <div class="status-number">
+                {{ sanity }}%
+            </div>
+
+            <p>請記得照顧自己。</p>
+        </section>
+
+        <section class="games">
+            <div class="section-heading">
+                <p>YOUR ESCAPE ROOM</p>
+                <h2>SELECT YOUR ESCAPE</h2>
+            </div>
+
+            <div class="game-grid">
+
+                {% for game in games %}
+                <article class="game-card" onclick="document.getElementById('game-{{ loop.index }}').scrollIntoView({ behavior: 'smooth' })">
+
+                    <span class="game-number">
+                        0{{ loop.index }}
+                    </span>
+
+                    <h3>{{ game.name }}</h3>
+
+                    <p>{{ game.description }}</p>
+
+                    <span class="game-link">
+                        EXPLORE →
+                    </span>
+
+                </article>
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <section class="squishy-game" id="game-1">
+            <p class="game-label">GAME 01</p>
+            <h2>SOFT SQUISHY</h2>
+            <p>捏捏看吧。</p>
+
+            <div id="squishy" class="squishy">
+                <span>•ᴗ•</span>
+            </div>
+
+            <p class="squishy-hint">試試看按住</p>
+        </section>
+        
+
+<!-- GAME 02: BUBBLE WRAP -->
+
+        <section class="bubble-game" id="game-2">
+
+            <p class="game-label">GAME 02</p>
+            <h2>BUBBLE WRAP</h2>
+            <p>把煩惱戳掉！</p>
+            <div class="bubble-status">
+                已戳破：
+                <strong id="popped-count">0</strong>
+                / 36
+            </div>
+
+            <div id="bubble-area" class="bubble-area"></div>
+
+            <p id="bubble-message">
+                剩下36顆泡泡，戳吧！
+            </p>
+
+            <button id="bubble-reset" class="bubble-reset">
+                重新補滿泡泡紙
+            </button>
+
+        </section>
+
+
+<!-- GAME 03: DISAPPEAR PLAN -->
+
+        <section class="person-game" id="game-3">
+
+            <p class="game-label">GAME 03</p>
+            <h2>DISAPPEAR PLAN</h2>
+            <p>想讓誰消失^^？</p>
+            <div class="person-input">
+                <input
+                    type="text"
+                    id="person-name"
+                    placeholder="輸入名字..."
+                    maxlength="20"
+                >
+                <button id="summon-person">
+                    召喚
+                </button>
+            </div>
+            <p class="person-hint">
+                點擊人物，讓他消失！
+            </p>
+            <div id="person-area" class="person-area"></div>
+            <p id="person-message">
+                目前還沒有召喚任何人。
+            </p>
+
+        </section>
+
+<!-- GAME 04: SLIME LAB -->
+        <section class="slime-game" id="game-4">
+            <p class="game-label">GAME 04</p>
+            <h2>SLIME LAB</h2>
+            <p>來捏史萊姆吧！</p>
+
+            <div class="slime-counter">
+                已捏：
+                <strong id="slime-count">0</strong>
+                次
+            </div>
+
+            <div class="slime-stage">
+                <div id="slime" class="slime">
+                    <span>•ᴗ•</span>
+                </div>
+            </div>
+
+            <p id="slime-message">按住史萊姆，盡情捏吧</p>
+        </section>
+
+
+
+        <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+
+        <footer>
+            MADE FOR TIRED STUDENTS
+        </footer>
+
+    </main>
+
+</body>
+</html>
