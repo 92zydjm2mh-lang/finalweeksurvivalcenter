@@ -1,0 +1,643 @@
+
+/* ===== 全站基本設定 ===== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #FFFAF7;
+    color: #625B65;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Noto Sans TC", sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    width: min(100% - 40px, 920px);
+    margin: 0 auto;
+    padding: 70px 0 40px;
+}
+
+/* ===== 首頁標題 ===== */
+
+.hero {
+    text-align: center;
+}
+
+.top-label {
+    display: inline-block;
+    padding: 7px 16px;
+    background: #FFF0C9;
+    color: #B18D59;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #655A70;
+    font-size: clamp(36px, 7vw, 58px);
+    line-height: 1.35;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: #A49AA2;
+    font-size: 14px;
+    margin-top: 20px;
+    line-height: 2;
+}
+
+/* ===== 精神值卡片 ===== */
+
+.status {
+    width: min(100%, 340px);
+    margin: 45px auto 75px;
+    padding: 28px;
+    text-align: center;
+    background: #FFF0D9;
+    border: 2px solid #FFE4BD;
+    border-radius: 25px;
+}
+
+.status p {
+    color: #A88F77;
+    font-size: 13px;
+}
+
+.status-number {
+    color: #F09C91;
+    font-size: 48px;
+    font-weight: 800;
+    margin: 5px 0;
+}
+
+/* ===== 遊戲區域 ===== */
+
+.games {
+    margin-top: 20px;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading p {
+    color: #C3A4C7;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    color: #655A70;
+    font-size: 23px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* ===== 遊戲卡片 ===== */
+
+.game-card {
+    position: relative;
+    min-height: 205px;
+    padding: 26px;
+    border-radius: 25px;
+    border: 2px solid transparent;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.game-card:nth-child(1) {
+    background: #FFE0E0;
+    border-color: #FFD2D2;
+}
+
+.game-card:nth-child(2) {
+    background: #DDF0FA;
+    border-color: #CBE8F6;
+}
+
+.game-card:nth-child(3) {
+    background: #EAE1FA;
+    border-color: #DDD1F5;
+}
+
+.game-card:nth-child(4) {
+    background: #E1F1D5;
+    border-color: #D1E8C2;
+}
+
+.game-card:hover {
+    transform: translateY(-7px) rotate(-1deg);
+    box-shadow: 0 12px 25px #9B8C9B20;
+}
+
+.game-number {
+    display: inline-block;
+    color: #8F8190;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.game-card h3 {
+    color: #62576A;
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.game-card p {
+    color: #827985;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.game-link {
+    display: inline-block;
+    color: #8D7A95;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+/* ===== 頁尾 ===== */
+
+footer {
+    margin-top: 75px;
+    text-align: center;
+    color: #C0B2B9;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* ===== 手機版 ===== */
+
+@media (max-width: 600px) {
+    .container {
+        padding-top: 45px;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .game-card {
+        min-height: 175px;
+        padding: 23px;
+    }
+
+    .status {
+        margin-bottom: 55px;
+    }
+}
+
+
+/* 脆皮捏捏遊戲 */
+
+
+.squishy-game {
+    margin-top: 65px;
+    padding: 35px 20px;
+    text-align: center;
+    background: #FFF0E9;
+    border-radius: 28px;
+}
+
+.game-label {
+    color: #E69B9B;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.squishy-game h2 {
+    margin: 8px 0;
+    color: #655A70;
+}
+
+.squishy-game > p {
+    color: #958A91;
+}
+
+.squishy {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 180px;
+    height: 180px;
+    margin: 35px auto 25px;
+    border-radius: 48% 52% 50% 50%;
+    background: radial-gradient(circle at 35% 30%, #FFE9DC, #F6C9B9 65%, #E9AD9F);
+    box-shadow:
+        inset -12px -15px 20px #DDAE9F,
+        inset 10px 10px 20px #FFFFFF80,
+        0 12px 20px #C99E9130;
+    font-size: 32px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: transform 0.25s ease;
+}
+
+.squishy.pressed {
+    transform: scale(1.15, 0.78);
+    cursor: grabbing;
+}
+
+.squishy-hint {
+    font-size: 13px;
+}
+
+
+/* ===== GAME 02: BUBBLE WRAP ===== */
+
+.bubble-game {
+    margin-top: 35px;
+    padding: 35px 20px;
+    text-align: center;
+    background: #EAF5FC;
+    border: 2px solid #D6EAF7;
+    border-radius: 28px;
+}
+
+.bubble-game h2 {
+    margin: 8px 0;
+    color: #655A70;
+}
+
+.bubble-game > p {
+    color: #958A91;
+}
+
+.bubble-status {
+    margin-top: 25px;
+    color: #8197A8;
+}
+
+.bubble-status strong {
+    color: #69AFCF;
+    font-size: 25px;
+}
+
+.bubble-area {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    width: min(100%, 390px);
+    margin: 25px auto;
+    padding: 20px;
+    background: #D5EAF5;
+    border-radius: 22px;
+}
+
+.bubble {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #FFFFFF,
+        #B8DDEC 65%,
+        #91C4D9
+    );
+    box-shadow:
+        inset -3px -4px 7px #8DBBD055,
+        inset 3px 3px 7px #FFFFFF,
+        0 3px 5px #7BAEC033;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.bubble:active {
+    transform: scale(0.8);
+}
+
+.bubble.popped {
+    transform: scale(0);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.bubble-reset {
+    margin-top: 18px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    background: #C8E4F2;
+    color: #627F91;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.bubble-reset:hover {
+    background: #B8DDEC;
+}
+
+@media (max-width: 400px) {
+    .bubble-area {
+        gap: 8px;
+        padding: 14px;
+    }
+}
+
+
+/* ===== GAME 03: DISAPPEAR PLAN ===== */
+
+.person-game {
+    margin-top: 35px;
+    padding: 35px 20px;
+    text-align: center;
+    background: #F3EAFB;
+    border: 2px solid #E8DDF7;
+    border-radius: 28px;
+}
+
+.person-game h2 {
+    margin: 8px 0;
+    color: #655A70;
+}
+
+.person-game > p {
+    color: #958A91;
+}
+
+.person-input {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: min(100%, 400px);
+    margin: 25px auto;
+}
+
+.person-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    border: 2px solid #E5D8F3;
+    border-radius: 15px;
+    background: #FFFCFF;
+    color: #655A70;
+    outline: none;
+}
+
+.person-input input:focus {
+    border-color: #C7A9E8;
+}
+
+.person-input button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 15px;
+    background: #DCC9F3;
+    color: #705D83;
+    cursor: pointer;
+}
+
+.person-hint {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.person-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 25px;
+    min-height: 220px;
+    margin: 25px auto;
+}
+
+.person-character {
+    width: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transform-origin: center bottom;
+    transition: transform 0.25s;
+}
+
+.person-character:hover {
+    transform: translateY(-7px);
+}
+
+.person-figure {
+    position: relative;
+    width: 110px;
+    height: 175px;
+    filter: drop-shadow(0 8px 5px #8F7C6B25);
+}
+
+.person-head {
+    position: absolute;
+    width: 55px;
+    height: 62px;
+    top: 0;
+    left: 27px;
+    z-index: 3;
+    border-radius: 48% 48% 45% 45%;
+    background: linear-gradient(135deg, #F5D6BC, #DDB594);
+}
+
+.person-hair {
+    position: absolute;
+    width: 57px;
+    height: 27px;
+    top: -3px;
+    left: 26px;
+    z-index: 4;
+    border-radius: 50% 50% 20% 20%;
+    background: #59483F;
+}
+
+.person-neck {
+    position: absolute;
+    width: 19px;
+    height: 18px;
+    top: 55px;
+    left: 45px;
+    background: #DDB594;
+    z-index: 2;
+}
+
+.person-torso {
+    position: absolute;
+    width: 68px;
+    height: 75px;
+    top: 69px;
+    left: 21px;
+    border-radius: 17px 17px 8px 8px;
+    z-index: 3;
+    box-shadow: inset -7px -6px 10px #00000012;
+}
+
+.person-arm {
+    position: absolute;
+    width: 17px;
+    height: 64px;
+    top: 76px;
+    border-radius: 15px;
+    z-index: 2;
+}
+
+.person-arm.left {
+    left: 12px;
+    transform: rotate(8deg);
+}
+
+.person-arm.right {
+    right: 12px;
+    transform: rotate(-8deg);
+}
+
+.person-leg {
+    position: absolute;
+    width: 23px;
+    height: 42px;
+    top: 137px;
+    background: #77717F;
+    border-radius: 5px 5px 9px 9px;
+    z-index: 2;
+}
+
+.person-leg.left {
+    left: 32px;
+}
+
+.person-leg.right {
+    right: 32px;
+}
+
+.person-foot {
+    position: absolute;
+    width: 29px;
+    height: 12px;
+    top: 173px;
+    background: #51443B;
+    border-radius: 12px 12px 5px 5px;
+    z-index: 3;
+}
+
+.person-foot.left {
+    left: 25px;
+}
+
+.person-foot.right {
+    right: 25px;
+}
+
+.person-name {
+    margin-top: 12px;
+    color: #796B83;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.person-character.disappearing {
+    animation: person-fly 0.8s ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes person-fly {
+    to {
+        transform: translate(100px, -180px) rotate(360deg) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ===== GAME 04: SLIME LAB ===== */
+
+.slime-game {
+    margin: 50px auto;
+    padding: 40px 20px;
+    max-width: 100%;
+    text-align: center;
+    background: #F3E9FF;
+    border-radius: 30px;
+}
+
+.slime-game h2 {
+    color: #655A70;
+    margin-bottom: 10px;
+}
+
+.slime-counter {
+    margin: 20px 0;
+    color: #958A91;
+}
+
+.slime-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 260px;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.slime {
+    width: 190px;
+    height: 150px;
+    border-radius: 48% 52% 45% 55% / 55% 55% 45% 45%;
+    background:
+        radial-gradient(ellipse at 35% 22%,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.35) 12%,
+            transparent 30%),
+        linear-gradient(145deg, #F8C8F2, #C9A5F5 65%, #A98AE8);
+    box-shadow:
+        inset -12px -14px 25px rgba(111, 70, 160, 0.18),
+        inset 8px 10px 18px rgba(255, 255, 255, 0.55),
+        0 15px 25px rgba(151, 111, 190, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    color: #806A9B;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: transform 0.25s ease;
+    position: relative;
+}
+
+.slime::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 13px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    top: 25px;
+    left: 45px;
+    transform: rotate(-25deg);
+    filter: blur(2px);
+}
+
+.slime.pressed {
+    transition: none;
+    cursor: grabbing;
+    transform: scale(1.18, 0.78);
+}
+
+#slime-message {
+    color: #958A91;
+    margin-top: 15px;
+}
