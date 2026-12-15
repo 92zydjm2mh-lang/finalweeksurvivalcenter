@@ -5,6 +5,7 @@ squishy.addEventListener("pointerdown", function (event) {
     event.preventDefault();
     squishy.setPointerCapture(event.pointerId);
     squishy.classList.add("pressed");
+    playGameSound("squish");
 });
 
 function releaseSquishy() {
@@ -39,6 +40,7 @@ function renderBubbles(number) {
             if (bubble.disabled) return;
 
             bubble.disabled = true;
+            playGameSound("pop");
 
             try {
                 const response = await fetch("/api/bubble/pop", {
@@ -153,6 +155,8 @@ summonPersonButton.addEventListener("click", async function () {
             return;
         }
 
+        playGameSound("summon");
+
         createPerson(person);
         personInput.value = "";
 
@@ -216,6 +220,7 @@ function createPerson(person) {
             if (!response.ok) {
                 throw new Error("消失紀錄失敗");
             }
+            playGameSound("disappear");
 
             setTimeout(() => {
                 character.remove();
@@ -274,6 +279,7 @@ slime.addEventListener("pointerdown", function(event) {
 
     slime.setPointerCapture(event.pointerId);
     slime.classList.add("pressed");
+    playGameSound("slime");
 
     slimeMessage.textContent = "捏！";
 
@@ -307,3 +313,53 @@ slime.addEventListener("pointercancel", releaseSlime);
 slime.addEventListener("lostpointercapture", releaseSlime);
 
 loadSlimeCount();
+
+//====soundcontrol=====
+const soundToggle = document.getElementById("sound-toggle");
+
+let soundEnabled = soundToggle ? soundToggle.checked : true;
+
+const gameSounds = {
+    squish: new Audio("/static/sounds/squish.mp3"),
+    pop: new Audio("/static/sounds/pop.mp3"),
+    summon: new Audio("/static/sounds/summon.mp3"),
+    disappear: new Audio("/static/sounds/disappear.mp3"),
+    slime: new Audio("/static/sounds/slime.mp3")
+};
+
+gameSounds.summon.addEventListener("loadedmetadata", function(){
+        this.currentTime = 0;
+    });
+
+Object.values(gameSounds).forEach(sound => {
+    sound.preload = "auto";
+    sound.volume = 0.5;
+});
+
+if (soundToggle) {
+    soundToggle.addEventListener("change", function () {
+        soundEnabled = this.checked;
+    });
+}
+
+function playGameSound(name) {
+    if (!soundEnabled || !gameSounds[name]) return;
+
+    const sound = gameSounds[name].cloneNode();
+    sound.volume = 0.5;
+
+    if (name === "summon") {
+        sound.addEventListener("timeupdate", function () {
+            if (sound.currentTime >= 1 ) {
+                sound.pause();
+            }
+        });
+    }
+
+    sound.play().catch(error => {
+        console.log("音效播放失敗：", error);
+    });
+}
+
+
+
