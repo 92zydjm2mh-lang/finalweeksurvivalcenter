@@ -641,3 +641,26 @@ footer {
     color: #958A91;
     margin-top: 15px;
 }
+
+/* sound */
+.sound-control {
+    text-align: center;
+    margin: 18px 0;
+    color: #655A70;
+    font-size: 14px;
+}
+
+.sound-control label{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: #FFE0E0;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.sound-control input {
+    accent-color: #B78BC8;
+    cursor: pointer;
+}
