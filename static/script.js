@@ -1,21 +1,43 @@
 
 const squishy = document.getElementById("squishy");
 
+let startX = 0;
+let startY = 0;
+
 squishy.addEventListener("pointerdown", function (event) {
     event.preventDefault();
+
+    startX = event.clientX;
+    startY = event.clientY;
+
     squishy.setPointerCapture(event.pointerId);
     squishy.classList.add("pressed");
+
     playGameSound("squish");
+});
+
+squishy.addEventListener("pointermove", function (event) {
+    if (!squishy.classList.contains("pressed")) return;
+
+    const moveX = event.clientX - startX;
+    const moveY = event.clientY - startY;
+
+    const rotate = Math.max(-15, Math.min(15, moveX * 0.15));
+    const stretchX = Math.max(0.85, Math.min(1.35, 1 + moveX * 0.003));
+    const stretchY = Math.max(0.65, Math.min(1.15, 0.85 + moveY * 0.003));
+
+    squishy.style.transform =
+        `scale(${stretchX}, ${stretchY}) rotate(${rotate}deg)`;
 });
 
 function releaseSquishy() {
     squishy.classList.remove("pressed");
+    squishy.style.transform = "";
 }
 
 squishy.addEventListener("pointerup", releaseSquishy);
 squishy.addEventListener("pointercancel", releaseSquishy);
 squishy.addEventListener("lostpointercapture", releaseSquishy);
-
 
 // ===== GAME 02: BUBBLE WRAP =====
 
@@ -204,6 +226,38 @@ function createPerson(person) {
 
     // 點擊人物後消失
     character.addEventListener("click", async function () {
+        //針刺
+        if (needleMode) {
+            let hits = Number(character.dataset.needleHits || 0);
+            hits++;
+
+            character.dataset.needleHits = hits;
+
+            totalNeedles++;
+            playGameSound("squish");
+            needleCountText.textContent = `戳刺次數： ${totalNeedles}`;
+
+            character.classList.add("poked");
+
+            const needle = document.createElement("span");
+            needle.classList.add("needle-effect");
+            needle.textContent = "🪡";
+
+            character.appendChild(needle);
+
+            setTimeout(() => {
+                needle.remove();
+            }, 300);
+
+            setTimeout(() => {
+                character.classList.remove("poked");
+            }, 150);
+
+            //戳五次消失
+            if (hits < 5) {
+                return;
+            }
+        }
         if (character.classList.contains("disappearing")) return;
 
         character.classList.add("disappearing");
@@ -248,6 +302,7 @@ personInput.addEventListener("keydown", function (event) {
 // ===== GAME 04: SLIME LAB =====
 
 const slime = document.getElementById("slime");
+const slimeString = document.getElementById("slime-string");
 const slimeCount = document.getElementById("slime-count");
 const slimeMessage = document.getElementById("slime-message");
 
@@ -296,6 +351,45 @@ slime.addEventListener("pointermove", function(event) {
     const scaleY = Math.max(0.65, Math.min(1.3, 1 - moveY / 250));
 
     slime.style.transform = `scale(${scaleX}, ${scaleY})`;
+
+    //牽絲
+    const distance = Math.sqrt(moveX * moveX + moveY * moveY);
+
+    const angle = Math.atan2(moveY, moveX) * (180 / Math.PI);
+
+    if(distance > 8) {
+        slimeString.classList.add("active");
+
+        slimeString.style.left = `${50 - moveX / 5}%`;
+        slimeString.style.top = `${50 - moveY / 5}%`;
+        slimeString.style.height = `${Math.min(100, 25 + distance * 0.5)}px`;
+        slimeString.style.transform = `rotate(${angle + 90}deg)`;
+    } else {
+        slimeString.classList.remove("active");
+    }
+
+    //史萊姆與活動區域位置
+    const slimeRect = slime.getBoundingClientRect();
+    const stageRect = slimeStage.getBoundingClientRect();
+
+    const centerX = slimeRect.left + slimeRect.width / 2;
+    const centerY = slimeRect.top + slimeRect.height / 2;
+
+    //計算牽絲從史萊姆邊緣出現的位置
+    const anchorX = centerX + Math.cos(angle) * 65;
+    const anchorY = centerY + Math.sin(angle) * 50;
+
+    //換算活動區域位置
+    slimeString.style.left = (anchorX - stageRect.left) + "px";
+    slimeString.style.top = (anchorY - stageRect.top) + "px";
+
+    //牽絲長度粗細
+    slimeString.style.height = Math.min(distance * 0.8, 120) + "px";
+    slimeString.style.width = Math.max(10, 35 - distance * 0.1) + "px";
+    slimeString.style.opacity = Math.min(distance / 40, 0.85);
+
+    slimeString.style.transform =
+        `translateX(-50%) rotate(${Math.atan2(moveY, moveX) * 180 / Math.PI - 90}deg)`;
 });
 
 function releaseSlime() {
@@ -303,7 +397,14 @@ function releaseSlime() {
 
     slimeDragging = false;
     slime.classList.remove("pressed");
+    slimeString.classList.remove("active");
+    slimeString.style.left = "50%";
+    slimeString.style.top = "50%";
+    slimeString.style.height = "45px";
+    slimeString.style.transform = "rotate(0deg)";
     slime.style.transform = "";
+    slimeString.style.height = "0";
+    slimeString.style.opacity = "0";
 
     slimeMessage.textContent = "史萊姆變回原樣了";
 }
@@ -361,5 +462,52 @@ function playGameSound(name) {
     });
 }
 
+/////=====針刺小人模式=====/////
 
+const needleButton = document.getElementById("needle-mode");
+const needleCountText = document.getElementById("needle-count");
+
+let needleMode = false;
+let totalNeedles = 0;
+
+if(needleButton) {
+    needleButton.addEventListener("click", function () {
+        needleMode = !needleMode;
+
+        needleButton.classList.toggle("active", needleMode);
+        document.body.classList.toggle("needle-active", needleMode);
+
+        needleButton.textContent = needleMode
+            ?"針刺模式：開啟"
+            :"針刺模式";
+
+    });
+}
+
+/// =====針游標跟隨滑鼠與手指
+
+const needleCursor = document.getElementById("needle-cursor");
+
+if (needleCursor) {
+    document.addEventListener("pointermove", function (event) {
+        if (!needleMode) return;
+
+        needleCursor.style.left = event.clientX + "px";
+        needleCursor.style.top = event.clientY + "px";
+    });
+
+    document.addEventListener("pointerdown", function(event) {
+        if (!needleMode || event.pointerType === "mouse") return;
+
+        needleCursor.style.left = event.clientX + "px";
+        needleCursor.style.top = event.clientY + "px";
+        needleCursor.style.display = "block";
+    });
+
+    document.addEventListener("pointerup", function (event) {
+        if (event.pointerType === "mouse") return;
+
+        needleCursor.style.display = "none";
+    });
+}
 
