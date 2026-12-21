@@ -131,6 +131,15 @@
                 點擊人物，讓他消失！
             </p>
             <div id="person-area" class="person-area"></div>
+            <div class="person-tools">
+                <button id="needle-mode" type="button">
+                    針刺模式
+                </button>
+
+                <span id="needle-count">
+                    戳次次數：0
+                </span>
+            </div>
             <p id="person-message">
                 目前還沒有召喚任何人。
             </p>
@@ -152,12 +161,14 @@
             <div class="slime-stage">
                 <div id="slime" class="slime">
                     <span>•ᴗ•</span>
+                    <div id="slime-string"></div>
                 </div>
+
+                <div id="slime-string"></div>
             </div>
 
             <p id="slime-message">按住史萊姆，盡情捏吧</p>
         </section>
-
 
 
         <script src="{{ url_for('static', filename='script.js') }}" defer></script>
@@ -168,6 +179,7 @@
         </footer>
 
     </main>
+    <div id="needle-cursor">🪡</div>
 
 </body>
 </html>
